@@ -6,6 +6,8 @@ import { Button } from "../ui/button";
 import { ArrowUp } from "lucide-react";
 import { StopCircle } from "lucide-react";
 import { ChatStatus } from "ai";
+import { useOnlineStatus } from "@/hooks/use-online-status";
+import { toast } from "../ui/toast";
 
 type ChatInputProps = {
   onSend: (message: string) => void;
@@ -15,11 +17,20 @@ type ChatInputProps = {
 
 export function ChatInput({ onSend, onStop, status }: ChatInputProps) {
   const [message, setMessage] = useState<string>("");
+  const isOnline = useOnlineStatus();
 
   const isGenerating = ["submitted", "streaming"].includes(status);
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!isOnline) {
+      toast.add({
+        type: "warning",
+        description: "Pravděpodobně nejste připojeni k internetu."
+      });
+    }
+
 
     if (isGenerating) return;
 

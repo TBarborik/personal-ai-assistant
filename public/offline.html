@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Offline</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            color: #18181b;
+            margin: 0;
+            padding: 24px;
+            display: grid;
+            min-height: 100dvh;
+            place-items: center;
+            font-family: : system-ui, sans-serif;
+            background-color: #FFFFFF;
+        }
+
+        main {
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        p {
+            color: #71717a;
+            list-style: 1.6;
+        }
+
+        button {
+            font: inherit;
+            color: #FFFFFF;
+            border: 0;
+            cursor: pointer;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background-color: #18181B;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                color: #FAFAFA;
+                background-color: #09090B;
+            }
+
+            p {
+                color: #A1A1AA;
+            }
+
+            button {
+                color: #18181B;
+                background-color: #FAFAFA;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <img src="/icons/icon-192.png" width="80" height="80" alt="AI Assistant">
+        <h1>Jsi offline</h1>
+        <p>
+            Asistent momentálně nemůže nabvázat spojení se serverem. Zkontroluj své internetové připojení.
+        </p>
+        <button onclick="window.location.reload()">Zkusit znovu</button>
+    </main>
+</body>
+
+</html>

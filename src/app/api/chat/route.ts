@@ -1,14 +1,9 @@
 import { recordUsage } from "@/lib/ai/analytics/record-usage";
-import {
-  CITATION_SYSTEM_PROMPT,
-  DOCUMENT_SYSTEM_PROMPT,
-  ERROR_SYSTEM_PROMPT,
-  GENERAL_SYSTEM_PROMPT,
-  models,
-  requestSchema,
-} from "@/lib/ai/models";
+import { CITATION_SYSTEM_PROMPT, DOCUMENT_SYSTEM_PROMPT, ERROR_SYSTEM_PROMPT, GENERAL_SYSTEM_PROMPT, models, requestSchema } from "@/lib/ai/models";
 import { tools } from "@/lib/ai/tools";
 import { createLimitedWebSearch } from "@/lib/ai/tools/web-search";
+import { isTrustedOrigin } from "@/lib/auth/origin";
+import { getSession } from "@/lib/auth/session";
 import { saveMessage } from "@/lib/db/messages";
 import { prisma } from "@/lib/db/prisma";
 import {
@@ -24,6 +19,14 @@ import {
 import { randomUUID } from "node:crypto";
 
 export async function POST(request: Request) {
+  const session = await getSession();
+
+  if (!isTrustedOrigin(request)) return Response.json({ error: "Forbidden" }, { status: 403 });
+
+  if (!session) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const parsed = requestSchema.safeParse(await request.json());
 
   if (!parsed.success) {
@@ -50,10 +53,7 @@ export async function POST(request: Request) {
   const lastMessage = validatedMessages.at(-1);
 
   if (!lastMessage || lastMessage.role !== "user") {
-    return Response.json(
-      { error: "Chybí uživatelská zpráva." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Chybí uživatelská zpráva." }, { status: 400 });
   }
 
   const firstText = lastMessage.parts
@@ -103,13 +103,7 @@ export async function POST(request: Request) {
         };
       }
     },
-    onStepEnd: ({
-      stepNumber,
-      finishReason,
-      usage,
-      toolCalls,
-      toolResults,
-    }) => {
+    onStepEnd: ({ stepNumber, finishReason, usage, toolCalls, toolResults }) => {
       if (process.env.NODE_ENV !== "development") return;
 
       //console.log("[AGENT]", {
@@ -147,12 +141,10 @@ export async function POST(request: Request) {
       originalMessages: validatedMessages,
       generateMessageId: () => assistantMessageId,
       messageMetadata: ({ part }) => {
-        if (part.type === "finish")
-          return { usage: part.totalUsage, model: model };
+        if (part.type === "finish") return { usage: part.totalUsage, model: model };
       },
       onEnd: async ({ responseMessage, isAborted, finishReason }) => {
-        if (!isAborted && finishReason !== "error")
-          await saveMessage(conversationId, responseMessage);
+        if (!isAborted && finishReason !== "error") await saveMessage(conversationId, responseMessage);
       },
     }),
     consumeSseStream: consumeStream,

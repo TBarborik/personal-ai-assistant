@@ -17,6 +17,7 @@
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "7",
     "ai": "^7.0.176",
+    "better-auth": "^1.7.28",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
@@ -43,6 +44,7 @@
     "eslint-config-next": "16.4.6",
     "prisma": "7",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "packageManager": "yarn@4.14.1"

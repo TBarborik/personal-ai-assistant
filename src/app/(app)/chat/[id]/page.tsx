@@ -1,4 +1,5 @@
 import { ChatScreen } from "@/components/chat/chat-screen";
+import { requireSession } from "@/lib/auth/session";
 import { getConversationMessages } from "@/lib/db/conversations";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -18,6 +19,8 @@ export default async function Page({ params }: ChatPageProps) {
 
 async function ChatContent({ params }: { params: Promise<{ id: string }> }) {
   await connection();
+  await requireSession();
+  
   const { id } = await params;
 
   if (!/^[0-9a-f-]{36}$/i.test(id)) {

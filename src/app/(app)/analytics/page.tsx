@@ -8,6 +8,7 @@ import { ToolUsageChart } from "@/components/analytics/tool-usage-chart";
 import { prepareChartData } from "@/lib/ai/analytics/chart-data";
 import { getAnalyticsDateRange } from "@/lib/ai/analytics/date-range";
 import { analyticsPeriods, parseAnalyticsPeriod } from "@/lib/ai/analytics/perios";
+import { requireSession } from "@/lib/auth/session";
 import { getDailyUsage, getModelUsage, getToolUsage, getUsageSummary } from "@/lib/db/usage";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -28,6 +29,8 @@ export default function Page({ searchParams }: AnalyticsPageProps) {
 
 async function AnalyticsContent({ searchParams }: Pick<AnalyticsPageProps, "searchParams">) {
   await connection();
+  await requireSession();
+  
   const params = await searchParams;
   const period = parseAnalyticsPeriod(params.period);
   const { from, to } = await getAnalyticsDateRange(period);

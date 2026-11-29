@@ -1,6 +1,7 @@
 import { DocumentTable } from "@/components/documents/document-table";
 import { DocumentUpload } from "@/components/documents/document-upload";
 import { Skeleton } from "@/components/ui/skeleton";
+import { requireSession } from "@/lib/auth/session";
 import { getDocuments } from "@/lib/db/storage";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -22,7 +23,8 @@ export default function Page() {
 }
 
 async function DocumentList() {
-    await connection();
-    const documents = await getDocuments();
-    return <DocumentTable documents={documents} />
+  await connection();
+  await requireSession();
+  const documents = await getDocuments();
+  return <DocumentTable documents={documents} />;
 }

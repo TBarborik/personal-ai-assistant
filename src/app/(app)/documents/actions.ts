@@ -1,10 +1,12 @@
 "use server";
 
+import { requireSession } from "@/lib/auth/session";
 import { deleteDocument } from "@/lib/documents/delete-document";
 import { processDocument } from "@/lib/documents/process-document";
 import { revalidatePath } from "next/cache";
 
 export async function deleteDocumentAction(id: string) {
+  await requireSession();
   try {
     await deleteDocument(id);
     revalidatePath("/documents");
@@ -23,18 +25,19 @@ export async function deleteDocumentAction(id: string) {
 }
 
 export async function reprocessDocumentAction(id: string) {
-    try {
-        const document = await processDocument(id);
-        revalidatePath("/documents");
-        return {
-            success: document.status === "READY",
-            message: document.status === "READY" ? "Dokument byl znovu zpracován." : "Zpracování dokumentu selhalo."
-        }
-    } catch (err) {
-        console.error("[REPROCESS DOCUMENT]", err);
-        return {
-            success: false,
-            message: "Dokument se nepodařilo zpracovat."
-        }
-    }
+  await requireSession();
+  try {
+    const document = await processDocument(id);
+    revalidatePath("/documents");
+    return {
+      success: document.status === "READY",
+      message: document.status === "READY" ? "Dokument byl znovu zpracován." : "Zpracování dokumentu selhalo.",
+    };
+  } catch (err) {
+    console.error("[REPROCESS DOCUMENT]", err);
+    return {
+      success: false,
+      message: "Dokument se nepodařilo zpracovat.",
+    };
+  }
 }

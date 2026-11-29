@@ -1,3 +1,4 @@
+import { getSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { readStoredDocument } from "@/lib/documents/storage";
 
@@ -6,6 +7,12 @@ type Params = {
 };
 
 export async function GET(request: Request, { params }: Params) {
+  const session = await getSession();
+
+  if (!session) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const { id } = await params;
 
   const document = await prisma.document.findUnique({
@@ -26,8 +33,7 @@ export async function GET(request: Request, { params }: Params) {
     return new Response(new Uint8Array(buffer), {
       headers: {
         "Content-Type": document.mimeType,
-        "Content-Disposition":
-          "attachment; filename*=UTF-8''" + encodeURIComponent(document.name),
+        "Content-Disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(document.name),
         "Content-Length": String(buffer.length),
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
@@ -35,9 +41,6 @@ export async function GET(request: Request, { params }: Params) {
     });
   } catch (err) {
     console.error("[DOWNLOAD DOCUMENT]", err);
-    return Response.json(
-      { error: "Soubor se nepodařilo načíst." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Soubor se nepodařilo načíst." }, { status: 500 });
   }
 }
