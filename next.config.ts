@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./node_modules/onnxruntime-node/**/*", "./node_modules/onnxruntime-common/**/*"],
   },
+  serverExternalPackages: ["@prisma/adapter-mariadb", "mariadb"],
 };
 
 export default nextConfig;
