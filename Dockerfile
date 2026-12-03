@@ -1,4 +1,4 @@
-FROM node:26-bookworm-slim as base
+FROM node:26-bookworm-slim AS base
 
 WORKDIR /app
 
@@ -13,7 +13,13 @@ RUN corepack enable
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN yarn install --immutable
 
-FROM build-base AS builder
+FROM dependencies AS migrator
+COPY prisma ./prisma
+COPY prisma7.config.ts ./
+ENV NODE_ENV=production
+CMD ["yarn", "prisma", "migrate", "deploy"]
+
+FROM dependencies AS builder
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 ENV DATABASE_URL="mysql://build:build@127.0.0.1:3306/build"
