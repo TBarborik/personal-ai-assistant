@@ -1,5 +1,5 @@
 import { createAuth } from "@/lib/auth/auth";
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/db/prisma-client";
 
 async function main() {
   const email = process.env.OWNER_EMAIL;

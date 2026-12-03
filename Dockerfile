@@ -13,17 +13,17 @@ RUN corepack enable
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN yarn install --immutable
 
-FROM dependencies AS migrator
-COPY prisma ./prisma
-COPY prisma7.config.ts ./
+FROM dependencies AS source
+COPY . .
+RUN DATABASE_URL="mysql://build:build@127.0.0.1:3306/build" \
+    yarn prisma generate
+
+FROM source AS migrator
 ENV NODE_ENV=production
 CMD ["yarn", "prisma", "migrate", "deploy"]
 
 FROM dependencies AS builder
-COPY --from=dependencies /app/node_modules ./node_modules
-COPY . .
 ENV DATABASE_URL="mysql://build:build@127.0.0.1:3306/build"
-RUN yarn prisma generate
 RUN yarn build
 
 FROM base AS runner
