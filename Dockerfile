@@ -22,7 +22,7 @@ FROM source AS migrator
 ENV NODE_ENV=production
 CMD ["yarn", "prisma", "migrate", "deploy"]
 
-FROM dependencies AS builder
+FROM source AS builder
 ENV DATABASE_URL="mysql://build:build@127.0.0.1:3306/build"
 RUN yarn build
 
