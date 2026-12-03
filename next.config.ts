@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/onnxruntime-node/**/*", "./node_modules/onnxruntime-common/**/*"],
+  },
 };
 
 export default nextConfig;

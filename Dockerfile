@@ -39,5 +39,9 @@ COPY --from=builder --chown=node:none /app/public ./public
 RUN mkdir -p /app/storage && chown -R node:node /app/storage
 
 USER node
+
+RUN node -e "require('onnxruntime-node')"
+RUN node --input-type=module -e "await import('@huggingface/transformers')"
+
 EXPOSE 3000
 CMD ["node", "server.js"]
