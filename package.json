@@ -24,6 +24,7 @@
     "file-type": "^22.3.0",
     "lru-cache": "^11.5.3",
     "lucide-react": "^1.75.0",
+    "mariadb": "^3.5.5",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

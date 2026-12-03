@@ -25,7 +25,12 @@ const nextConfig: NextConfig = {
     },
   ],
   outputFileTracingIncludes: {
-    "/*": ["./node_modules/onnxruntime-node/**/*", "./node_modules/onnxruntime-common/**/*"],
+    "/*": [
+      "./node_modules/onnxruntime-node/**/*",
+      "./node_modules/onnxruntime-common/**/*",
+      "./node_modules/mariadb/**/*",
+      "./node_modules/@prisma/adapter-mariadb/**/*",
+    ],
   },
   serverExternalPackages: ["@prisma/adapter-mariadb", "mariadb"],
 };
