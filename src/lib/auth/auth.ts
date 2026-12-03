@@ -22,8 +22,13 @@ export function createAuth(allowSignUp = false) {
     rateLimit: {
       enabled: true,
     },
-    trustedOrigins: trustedOrigins
+    trustedOrigins: trustedOrigins,
+    advanced: {
+      ipAddress: {
+        ipAddressHeaders: ["x-real-ip"],
+      },
+    },
   });
-};
+}
 
 export const auth = createAuth();
