@@ -33,6 +33,7 @@ ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
 COPY --from=builder --chown=node:none /app/.next/standalone ./
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder --chown=node:none /app/.next/static ./.next/static
 COPY --from=builder --chown=node:none /app/public ./public
 
