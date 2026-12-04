@@ -19,7 +19,7 @@ export default async function Page({ params }: ChatPageProps) {
 
 async function ChatContent({ params }: { params: Promise<{ id: string }> }) {
   await connection();
-  await requireSession();
+  const session = await requireSession();
   
   const { id } = await params;
 
@@ -29,7 +29,7 @@ async function ChatContent({ params }: { params: Promise<{ id: string }> }) {
 
   let messages: Awaited<ReturnType<typeof getConversationMessages>> = [];
   try {
-    messages = (await getConversationMessages(id)) ?? [];
+    messages = (await getConversationMessages(id, session.user.id)) ?? [];
   } catch (err) {
     console.error(err);
   }

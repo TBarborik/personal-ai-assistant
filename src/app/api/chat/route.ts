@@ -2,6 +2,7 @@ import { recordUsage } from "@/lib/ai/analytics/record-usage";
 import { CITATION_SYSTEM_PROMPT, DOCUMENT_SYSTEM_PROMPT, ERROR_SYSTEM_PROMPT, GENERAL_SYSTEM_PROMPT, models, requestSchema } from "@/lib/ai/models";
 import { tools } from "@/lib/ai/tools";
 import { createLimitedWebSearch } from "@/lib/ai/tools/web-search";
+import { createSearchDocuments } from "@/lib/ai/tools/search-documents";
 import { isTrustedOrigin } from "@/lib/auth/origin";
 import { getSession } from "@/lib/auth/session";
 import { saveMessage } from "@/lib/db/messages";
@@ -62,10 +63,11 @@ export async function POST(request: Request) {
     .join(" ");
 
   await prisma.conversation.upsert({
-    where: { id: conversationId },
+    where: { id: conversationId, userId: session.user.id },
     create: {
       id: conversationId,
       title: firstText.slice(0, 100) || "Nová konverzace",
+      userId: session.user.id,
     },
     update: {},
   });
@@ -93,6 +95,7 @@ export async function POST(request: Request) {
     tools: {
       ...tools,
       webSearch: createLimitedWebSearch(2),
+      searchDocuments: createSearchDocuments(session.user.id),
     },
     stopWhen: stepCountIs(3),
     prepareStep: ({ stepNumber }) => {

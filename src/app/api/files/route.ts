@@ -46,14 +46,14 @@ export async function POST(request: Request) {
 
   try {
     await saveDocument(storageKey, buffer);
-    document = await createDocument(file, storageKey);
+    document = await createDocument(file, storageKey, session.user.id);
   } catch (error) {
     await deleteStoredDocument(storageKey).catch(() => {});
     return Response.json({ error: "Soubor se nepodařilo uložit." }, { status: 500 });
   }
 
   try {
-    const processedDocument = await processDocument(document.id);
+    const processedDocument = await processDocument(document.id, session.user.id);
     return Response.json(
       {
         id: processedDocument.id,

@@ -9,7 +9,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
 
   const { id } = await params;
-  const conversation = await getConversation(id);
+  const conversation = await getConversation(id, session.user.id);
 
   if (!conversation) {
     return Response.json({ error: "Konverzace neexistuje." }, { status: 404 });

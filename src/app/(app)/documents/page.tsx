@@ -27,7 +27,7 @@ export default function Page() {
 
 async function DocumentList() {
   await connection();
-  await requireSession();
-  const documents = await getDocuments();
+  const session = await requireSession();
+  const documents = await getDocuments(session.user.id);
   return <DocumentTable documents={documents} />;
 }

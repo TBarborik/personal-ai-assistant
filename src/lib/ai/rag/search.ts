@@ -11,7 +11,7 @@ type ScoredChunk = {
   similarity: number;
 };
 
-export async function searchDocuments(query: string): Promise<DocumentSearchResults> {
+export async function searchDocuments(query: string, userId: string): Promise<DocumentSearchResults> {
   const normalizedQuery = query.trim();
 
   if (!normalizedQuery) return [];
@@ -25,6 +25,7 @@ export async function searchDocuments(query: string): Promise<DocumentSearchResu
       EMBEDDING_MODEL_VERSION,
       RAG_CONFIG.batchSize,
       afterId,
+      userId,
     );
     if (batch.length === 0) break;
 
@@ -60,6 +61,7 @@ export async function searchDocuments(query: string): Promise<DocumentSearchResu
   const chunks = await getChunksByIds(
     candidates.map((cnd) => cnd.id),
     EMBEDDING_MODEL_VERSION,
+    userId,
   );
 
   const chunkMap = new Map(chunks.map((chunk) => [chunk.id, chunk]));

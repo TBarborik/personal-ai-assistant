@@ -16,7 +16,7 @@ export async function GET(request: Request, { params }: Params) {
   const { id } = await params;
 
   const document = await prisma.document.findUnique({
-    where: { id },
+    where: { id, userId: session.user.id },
     select: {
       storageKey: true,
       name: true,

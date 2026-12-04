@@ -6,9 +6,9 @@ import { processDocument } from "@/lib/documents/process-document";
 import { revalidatePath } from "next/cache";
 
 export async function deleteDocumentAction(id: string) {
-  await requireSession();
+  const session = await requireSession();
   try {
-    await deleteDocument(id);
+    await deleteDocument(id, session.user.id);
     revalidatePath("/documents");
 
     return {
@@ -25,9 +25,9 @@ export async function deleteDocumentAction(id: string) {
 }
 
 export async function reprocessDocumentAction(id: string) {
-  await requireSession();
+  const session = await requireSession();
   try {
-    const document = await processDocument(id);
+    const document = await processDocument(id, session.user.id);
     revalidatePath("/documents");
     return {
       success: document.status === "READY",

@@ -1,21 +1,21 @@
 import "server-only";
 import { prisma } from "./prisma";
 import { getFileType } from "../documents/storage";
-import { TextChunk } from "../documents/chunk-text";
 import { EmbeddedChunk } from "../documents/embed-chunks";
 
-export async function createDocument(file: File, storageKey: string) {
+export async function createDocument(file: File, storageKey: string, userId: string) {
   return prisma.document.create({
     data: {
       name: file.name,
       storageKey: storageKey,
       mimeType: (await getFileType(file))?.mime ?? "application/octet-stream",
       size: file.size,
+      userId: userId,
     },
   });
 }
 
-export async function getDocuments() {
+export async function getDocuments(userId: string) {
   return prisma.document.findMany({
     select: {
       id: true,
@@ -32,15 +32,18 @@ export async function getDocuments() {
         },
       },
     },
+    where: {
+      userId: userId
+    },
     orderBy: {
       createdAt: "desc",
     },
   });
 }
 
-export async function deleteDocument(id: string) {
+export async function deleteDocument(id: string, userId: string) {
   const document = await prisma.document.findFirstOrThrow({
-    where: { id },
+    where: { id: id, userId: userId },
     select: { id: true, storageKey: true },
   });
   await prisma.document.delete({ where: { id } });
@@ -48,11 +51,7 @@ export async function deleteDocument(id: string) {
   return document;
 }
 
-export async function saveProcessedDocument(
-  id: string,
-  content: string,
-  chunks: EmbeddedChunk[],
-) {
+export async function saveProcessedDocument(id: string, content: string, chunks: EmbeddedChunk[]) {
   return prisma.$transaction(async (tx) => {
     await tx.documentChunk.deleteMany({ where: { documentId: id } });
     await tx.documentChunk.createMany({
@@ -76,34 +75,36 @@ export async function saveProcessedDocument(
   });
 }
 
-export async function getChunkEmbeddings(embeddingModel: string, take: number, afterId?: string) {
+export async function getChunkEmbeddings(embeddingModel: string, take: number, afterId: string | undefined, userId: string) {
   return prisma.documentChunk.findMany({
     where: {
       embeddingModel: embeddingModel,
       document: {
-        status: "READY"
+        status: "READY",
+        userId: userId,
       },
-      ...(afterId ? {id: {gt: afterId}} : {})
+      ...(afterId ? { id: { gt: afterId } } : {}),
     },
     select: {
       id: true,
-      embedding: true
+      embedding: true,
     },
     orderBy: {
-      id: "asc"
+      id: "asc",
     },
-    take
-  })
+    take,
+  });
 }
 
-export async function getChunksByIds(ids: string[], embeddingModel: string) {
+export async function getChunksByIds(ids: string[], embeddingModel: string, userId: string) {
   return prisma.documentChunk.findMany({
     where: {
-      id: {in: ids},
+      id: { in: ids },
       embeddingModel: embeddingModel,
       document: {
-        status: "READY"
-      }
+        status: "READY",
+        userId: userId,
+      },
     },
     select: {
       id: true,
@@ -112,11 +113,11 @@ export async function getChunksByIds(ids: string[], embeddingModel: string) {
       content: true,
       document: {
         select: {
-          name: true
-        }
-      }
-    }
-  })
+          name: true,
+        },
+      },
+    },
+  });
 }
 
 export type DocumentListItem = Awaited<ReturnType<typeof getDocuments>>[number];

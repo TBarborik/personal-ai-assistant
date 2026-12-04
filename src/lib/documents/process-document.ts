@@ -6,14 +6,14 @@ import { chunkText } from "./chunk-text";
 import { saveProcessedDocument } from "../db/storage";
 import { embedChunks } from "./embed-chunks";
 
-export async function processDocument(id: string) {
-  const document = await prisma.document.findUniqueOrThrow({ where: { id } });
+export async function processDocument(id: string, userId: string) {
+  const document = await prisma.document.findUniqueOrThrow({ where: { id: id, userId: userId } });
 
   await prisma.document.update({
     where: { id },
     data: {
       status: "PROCESSING",
-      errorMessage: null
+      errorMessage: null,
     },
   });
 
@@ -27,17 +27,14 @@ export async function processDocument(id: string) {
 
     const chunks = chunkText(content);
     if (chunks.length === 0) {
-        throw new Error("Document contains no valid chunks.")
+      throw new Error("Document contains no valid chunks.");
     }
 
     const embeddedChunk = await embedChunks(chunks);
 
     return await saveProcessedDocument(id, content, embeddedChunk);
   } catch (error) {
-    const msg =
-      error instanceof Error
-        ? error.message
-        : "Unknown document processing error.";
+    const msg = error instanceof Error ? error.message : "Unknown document processing error.";
     return prisma.document.update({
       where: { id },
       data: {
