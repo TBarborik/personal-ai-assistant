@@ -7,9 +7,23 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-heading: var(--font-plus-jakarta), system-ui, sans-serif;
+  --color-border-darker: var(--border-darker);
+  --color-placeholder: var(--placeholder);
+  --color-success: var(--accent-green);
+  --color-success-background: var(--accent-background-green);
+  --color-warning: var(--accent-orange);
+  --color-warning-background: var(--accent-background-orange);
+  --color-destructive-background: var(--accent-background-red);
+  --color-info-background: var(--accent-background-primary);
+  --color-overlay: var(--overlay);
+  --shadow-universal: 0 12px 14px 0 #00000005;
+  --shadow-nav: 0 12px 14px 0 #0000000a;
+  --shadow-input: 0 4px 8px 0 #0d1c2c05;
+  --shadow-button-primary: 0 4px 11px 0 #2b83db4d;
+  --shadow-button-dark: 0 8px 8px 0 #0000001f;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,13 +53,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xs: 1px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
 }
 
 @utility pt-safe {
@@ -60,78 +73,138 @@
   padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 
+/* Codethatworks.dev design system — https://claude.ai/artifact/HkfnBk8hbWFngcvKLeZNMX
+   ponytail: light theme only, the design system defines no dark mode. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.482 0.149 254.3);
-  --chart-2: oklch(0.871 0.127 81.4);
-  --chart-3: oklch(0.801 0.127 305.9);
-  --chart-4: oklch(0.501 0.125 147.4);
-  --chart-5: oklch(0.713 0.035 248.3);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* primitives */
+  --gray-0: #ffffff;
+  --gray-1: #fafbfc;
+  --gray-2: #f3f6f9;
+  --gray-3: #eaeef2;
+  --gray-4: #c9d6e3;
+  --gray-5: #92a5b8;
+  --gray-6: #53667a;
+  --gray-7: #0d1c2c;
+  --accent-primary: #0b5daf;
+  --accent-light-primary: #4194e7;
+  --accent-red: #bc333d;
+  --accent-green: #247636;
+  --accent-orange: #895f10;
+  --accent-background-primary: #c9dbed;
+  --accent-background-red: #f5e3e4;
+  --accent-background-green: #e5f4e5;
+  --accent-background-orange: #ede6d9;
+  --input-border-calm-top: #abbac8;
+  --input-border-interaction: #8597a8;
+  --button-sheen: #ffffff33;
+  --overlay: #0d1c2ccc;
+
+  /* shadcn semantic mapping */
+  --background: var(--gray-0);
+  --foreground: var(--gray-7);
+  --card: var(--gray-0);
+  --card-foreground: var(--gray-7);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-7);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-2);
+  --secondary-foreground: var(--gray-7);
+  --muted: var(--gray-2);
+  --muted-foreground: var(--gray-6);
+  --accent: var(--gray-2);
+  --accent-foreground: var(--gray-7);
+  --destructive: var(--accent-red);
+  --border: var(--gray-3);
+  --border-darker: var(--gray-4);
+  --input: var(--input-border-interaction);
+  --ring: var(--accent-primary);
+  --placeholder: var(--gray-5);
+  --chart-1: var(--accent-primary);
+  --chart-2: var(--accent-light-primary);
+  --chart-3: var(--accent-green);
+  --chart-4: var(--accent-orange);
+  --chart-5: var(--gray-5);
+  --sidebar: var(--gray-1);
+  --sidebar-foreground: var(--gray-6);
+  --sidebar-primary: var(--accent-primary);
+  --sidebar-primary-foreground: var(--gray-0);
+  --sidebar-accent: var(--gray-2);
+  --sidebar-accent-foreground: var(--gray-7);
+  --sidebar-border: var(--gray-3);
+  --sidebar-ring: var(--accent-primary);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.654 0.148 251.1);
-  --chart-2: oklch(0.871 0.127 81.4);
-  --chart-3: oklch(0.801 0.127 305.9);
-  --chart-4: oklch(0.748 0.189 147.3);
-  --chart-5: oklch(0.713 0.035 248.3);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Field: gradient border (calm → interaction), hover fill, 2px brand focus. */
+@utility field {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(180deg, var(--input-border-calm-top), var(--input-border-interaction)) border-box;
+  box-shadow: var(--shadow-input);
+  &:hover:not(:focus-visible, :disabled, [data-popup-open]) {
+    background:
+      linear-gradient(var(--secondary), var(--secondary)) padding-box,
+      linear-gradient(var(--input), var(--input)) border-box;
+  }
+  &:focus-visible, &[data-popup-open] {
+    background: var(--background);
+    border-color: var(--ring);
+    box-shadow: inset 0 0 0 1px var(--ring), var(--shadow-input);
+  }
+  &[aria-invalid="true"] {
+    background:
+      linear-gradient(var(--background), var(--background)) padding-box,
+      linear-gradient(var(--destructive), var(--destructive)) border-box;
+  }
+}
+
+/* Button sheen: 0→20% white overlay plus a 20%→0 hairline. */
+@utility sheen {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, #ffffff00, var(--button-sheen));
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--button-sheen), #ffffff00);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  &:active::before {
+    opacity: 0;
+  }
+}
+
+/* subheading-l: section eyebrow. */
+@utility eyebrow {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-bold text-foreground;
+  }
+  ::placeholder {
+    color: var(--placeholder);
   }
   body {
     @apply bg-background text-foreground;

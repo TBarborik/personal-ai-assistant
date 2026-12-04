@@ -9,11 +9,11 @@ const statuses = {
   },
   PROCESSING: {
     label: "Zpracování",
-    variant: "secondary",
+    variant: "warning",
   },
   READY: {
     label: "Připraveno",
-    variant: "default",
+    variant: "success",
   },
   FAILED: {
     label: "Chyba",

@@ -47,16 +47,17 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader className="items-center text-center">
-        <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-xl bg-muted">
-          <Image src="/favicon.png" alt="Ikona" className="size-10 rounded-lg" width={40} height={40} />
+    <Card className="w-full max-w-md shadow-universal [--card-spacing:--spacing(8)]">
+      <CardHeader className="items-center gap-2 text-center">
+        <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-muted">
+          <Image src="/favicon.png" alt="" className="size-10 rounded-full" width={40} height={40} />
         </div>
-        <CardTitle className="text-xl">Personal AI Assistant</CardTitle>
+        <p className="eyebrow">Personal AI Assistant</p>
+        <CardTitle className="text-[32px]">Přihlášení</CardTitle>
         <CardDescription>Přihlaste se ke svému osobnímu asistentovi.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
             <Label htmlFor="email">E-mail</Label>
             <Input id="email" name="email" autoComplete="username" type="email" required disabled={isPending} />
@@ -66,7 +67,7 @@ export function LoginForm() {
             <Input id="pass" name="password" autoComplete="current-password" type="password" required disabled={isPending} />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="rounded-md bg-destructive-background px-3 py-2 text-sm text-destructive">
               {error}
             </p>
           )}

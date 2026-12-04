@@ -54,7 +54,7 @@ export function ChatInput({ onSend, onStop, status }: ChatInputProps) {
   };
 
   return (
-    <div className="shrink-0 w-full border-t p-4">
+    <div className="shrink-0 w-full px-4 pt-2 pb-4">
       <form
         onSubmit={handleSubmit}
         className="mx-auto flex max-w-3xl items-end gap-2"

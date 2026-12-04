@@ -19,16 +19,14 @@ import { MessageCirclePlus } from "lucide-react";
 export function AppSidebar() {
   return (
     <Sidebar collapsible="offcanvas">
-      <SidebarHeader className="p-4 font-semibold ">Personal AI</SidebarHeader>
+      <SidebarHeader className="h-16 justify-center border-b px-4 text-base font-semibold text-foreground">Personal AI</SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <Link href="/">
-              <Button variant="outline" className="w-full">
-                <MessageCirclePlus />
-                Nová konverzace
-              </Button>
-            </Link>
+            <Button variant="dark" className="w-full" render={<Link href="/" />} nativeButton={false}>
+              <MessageCirclePlus />
+              Nová konverzace
+            </Button>
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>

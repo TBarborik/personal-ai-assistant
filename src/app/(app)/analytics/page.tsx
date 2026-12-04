@@ -18,7 +18,7 @@ type AnalyticsPageProps = PageProps<"/analytics">;
 export default function Page({ searchParams }: AnalyticsPageProps) {
   return (
     <div className="min-h-0 w-full flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6">
+      <div className="mx-auto w-full max-w-7xl space-y-8 p-4 md:p-10">
         <Suspense fallback={<AnalyticsSkeleton />}>
           <AnalyticsContent searchParams={searchParams} />
         </Suspense>
@@ -47,9 +47,10 @@ async function AnalyticsContent({ searchParams }: Pick<AnalyticsPageProps, "sear
   return (
     <>
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="spece-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Analytika</h1>
-          <p className="text-sm text-muted-foreground">{analyticsPeriods[period]}</p>
+        <div className="space-y-2">
+          <p className="eyebrow">Spotřeba a náklady</p>
+          <h1 className="text-[32px] leading-[1.4]">Analytika</h1>
+          <p className="text-muted-foreground">{analyticsPeriods[period]}</p>
         </div>
         <PeriodFilter period={period} />
       </header>

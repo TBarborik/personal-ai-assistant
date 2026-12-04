@@ -57,7 +57,7 @@ export function ToolTrace({ part }: ToolTraceProps) {
         <TraceCollapsibleContent>
           {hasDetails && <Details input={part.input} output={part.output} />}
           {hasError && (
-            <p className="text-sm text-descructive">{part.errorText ?? "Nástroj se nepodařilo dokončit."}</p>
+            <p className="text-sm text-destructive">{part.errorText ?? "Nástroj se nepodařilo dokončit."}</p>
           )}
         </TraceCollapsibleContent>
       </TraceCollapsible>

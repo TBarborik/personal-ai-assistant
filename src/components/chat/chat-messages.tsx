@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Badge } from "../ui/badge";
 import { ChatStatus, ToolUIPart, UIMessage } from "ai";
 import { Streamdown } from "streamdown";
 import { useEffect, useLayoutEffect, useRef } from "react";
@@ -54,9 +53,10 @@ export function ChatMessages({
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
         {messages.length === 0 && (
-          <div className="py-16 text-center">
-            <h2 className="text-xl font-semibold">S čím ti mohu pomoci?</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+          <div className="flex flex-col items-center gap-4 py-20 text-center">
+            <p className="eyebrow">Osobní asistent</p>
+            <h2 className="text-[32px] leading-[1.4]">S čím ti mohu pomoci?</h2>
+            <p className="text-muted-foreground">
               Zeptej se nebo prohledej svoje dokumenty.
             </p>
           </div>
@@ -74,16 +74,16 @@ export function ChatMessages({
             >
               <div
                 className={cn([
-                  "max-w-[85%] text-sm flex flex-col gap-1",
+                  "max-w-[85%] flex flex-col gap-2 rounded-lg",
                   {
-                    "rounded-2xl bg-primary px-4 py-3 text-primary-foreground":
+                    "bg-foreground px-4 py-3 text-background":
                       message.role === "user",
-                    "px-2 py-3 bg-secondary rounded-2xl":
+                    "border bg-card px-6 py-4 shadow-universal":
                       message.role === "assistant",
                   },
                 ])}
               >
-                {message.role === "assistant" && <Badge>Asistent</Badge>}
+                {message.role === "assistant" && <p className="eyebrow">Asistent</p>}
                 {"content" in message ? (
                   <p>{message.content}</p>
                 ) : (

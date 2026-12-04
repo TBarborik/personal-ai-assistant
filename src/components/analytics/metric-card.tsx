@@ -13,14 +13,14 @@ export function MetricCard({icon: Icon, title, value, description}: MetricCardPr
         <Card className="gap-2">
             <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-sm font-medium">{title}</CardTitle>
+                    <CardTitle className="font-sans text-sm font-medium text-muted-foreground">{title}</CardTitle>
                     <Icon className="size-4 shrink-0 text-muted-foreground" />
                 </div>
             </CardHeader>
             <CardContent>
-                <div className="text-2xl font-semibold tracking-light tabular-nums">{value}</div>
+                <div className="font-heading text-[32px] leading-[1.4] font-bold tabular-nums">{value}</div>
                 {description && (
-                    <CardDescription className="mt- 1 text-xs">{description}</CardDescription>
+                    <CardDescription className="mt-1 text-sm">{description}</CardDescription>
                 )}
             </CardContent>
         </Card>

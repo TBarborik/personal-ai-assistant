@@ -11,7 +11,7 @@ export function ChatLayout({children, actions}: ChatLayoutProps) {
         <SidebarProvider className="h-dvh min-h-0 overflow-hidden">
             <AppSidebar />
             <SidebarInset className="min-w-0 min-h-0 h-dvh overflow-hidden pt-safe pb-safe">
-                <header className="flex h-14 shrink-0 items-center gap-3 border-b px-4">
+                <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-background px-4 md:px-6">
                     <SidebarTrigger />
                     <div className="ml-auto">
                         {actions}

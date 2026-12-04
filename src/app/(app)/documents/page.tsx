@@ -8,16 +8,19 @@ import { Suspense } from "react";
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Dokumenty</h1>
-        <p className="text-sm text-muted-foreground">Správa znalostní báze asistenta.</p>
+    <div className="min-h-0 w-full flex-1 overflow-y-auto">
+    <div className="mx-auto w-full max-w-5xl space-y-8 p-4 md:p-10">
+      <div className="space-y-2">
+        <p className="eyebrow">Znalostní báze</p>
+        <h1 className="text-[32px] leading-[1.4]">Dokumenty</h1>
+        <p className="text-muted-foreground">Správa znalostní báze asistenta.</p>
       </div>
       <DocumentUpload />
 
       <Suspense fallback={<Skeleton className="h-48 w-full" />}>
         <DocumentList />
       </Suspense>
+    </div>
     </div>
   );
 }

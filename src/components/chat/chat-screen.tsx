@@ -97,7 +97,7 @@ export function ChatScreen({ id, initialMessages }: ChatScreenProps) {
         </Alert>
       )}
       <ChatInput onSend={handleSend} onStop={stop} status={status} />
-      <Button type="button" className="mb-2" onClick={handleNewChat}>
+      <Button type="button" variant="ghost" size="sm" className="mb-2" onClick={handleNewChat}>
         Nová konverzace
       </Button>
     </>
